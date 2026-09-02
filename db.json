@@ -1,0 +1,25 @@
+{
+  "devices": [
+    {
+      "id": "1",
+      "name": "Device A",
+      "status": "Running"
+    },
+    {
+      "id": "2",
+      "name": "Device B",
+      "status": "Idle"
+    },
+    {
+      "id": "3",
+      "name": "Device C",
+      "status": "Error"
+    },
+    {
+      "id": "ruonFaIMXDk",
+      "name": "kjygjtgf",
+      "status": "Idle"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

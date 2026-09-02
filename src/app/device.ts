@@ -1,5 +1,5 @@
 export interface Device {
-    id: number;
-    name: string;
-    status: string;
+  id: string;
+  name: string;
+  status: 'Running' | 'Idle' | 'Error';
 }

@@ -1,0 +1,85 @@
+<div class="page">
+
+  <a routerLink="/devices" class="back-link">
+    ← Back to Devices
+  </a>
+
+  @if (loading()) {
+    <div class="message">
+      Loading device...
+    </div>
+  }
+
+  @if (error()) {
+    <div class="error-message">
+      {{ error() }}
+    </div>
+  }
+
+  @if (device()) {
+
+    <div class="detail-card">
+
+      <div class="detail-header">
+        <div>
+          <p class="eyebrow">DEVICE DETAILS</p>
+          <h2>{{ device()!.name }}</h2>
+          <p class="device-id">
+            Device ID: {{ device()!.id }}
+          </p>
+        </div>
+
+        <span
+          class="status"
+          [class.running]="device()!.status === 'Running'"
+          [class.idle]="device()!.status === 'Idle'"
+          [class.error-status]="device()!.status === 'Error'"
+        >
+          {{ device()!.status }}
+        </span>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="info-section">
+
+        <div class="info-item">
+          <span class="label">Device Name</span>
+          <span class="value">{{ device()!.name }}</span>
+        </div>
+
+        <div class="info-item">
+          <span class="label">Device ID</span>
+          <span class="value">{{ device()!.id }}</span>
+        </div>
+
+        <div class="info-item">
+          <span class="label">Current Status</span>
+          <span class="value">{{ device()!.status }}</span>
+        </div>
+
+      </div>
+
+      <div class="actions">
+
+        <a
+          [routerLink]="['/edit', device()!.id]"
+          class="edit-button"
+        >
+          Edit Device
+        </a>
+
+        <a
+          routerLink="/devices"
+          class="back-button"
+        >
+          Back
+        </a>
+
+      </div>
+
+    </div>
+
+  }
+
+</div>

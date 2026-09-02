@@ -1,0 +1,78 @@
+<div class="page">
+
+  <div class="form-card">
+
+    <div class="form-header">
+      <h2>{{ isEdit() ? 'Edit Device' : 'Add Device' }}</h2>
+
+      <p>
+        {{ isEdit()
+          ? 'Update the device information below.'
+          : 'Add a new device to the dashboard.' }}
+      </p>
+    </div>
+
+    <form (ngSubmit)="save()">
+
+      <div class="form-group">
+
+        <label for="name">
+          Device Name
+        </label>
+
+        <input
+          id="name"
+          type="text"
+          name="name"
+          [ngModel]="device().name"
+          (ngModelChange)="updateName($event)"
+          placeholder="Enter device name"
+          required
+        >
+
+      </div>
+
+      <div class="form-group">
+
+        <label for="status">
+          Status
+        </label>
+
+        <select
+          id="status"
+          name="status"
+          [ngModel]="device().status"
+          (ngModelChange)="updateStatus($event)"
+        >
+          <option value="Running">Running</option>
+          <option value="Idle">Idle</option>
+          <option value="Error">Error</option>
+        </select>
+
+      </div>
+
+      <div class="actions">
+
+        <button
+          type="button"
+          class="cancel-button"
+          (click)="cancel()"
+        >
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          class="save-button"
+          [disabled]="loading()"
+        >
+          {{ loading() ? 'Saving...' : 'Save Device' }}
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>

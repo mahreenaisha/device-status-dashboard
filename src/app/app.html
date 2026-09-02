@@ -1,14 +1,3 @@
-<!--interpolation-->
-<h1>{{title}}</h1> 
+<h1>{{ title }}</h1>
 
-<p>{{subtitle}}</p>
-
-<!-- <h2>{{device.name}}</h2>
-<p>Status: {{device.status}}</p> -->
-
-@for (device of devices; track device.id){
-  <div>
-    <h2>{{device.name}}</h2>
-    <p>Status: {{device.status}}</p>
-  </div>
-}
+<router-outlet></router-outlet>

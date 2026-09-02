@@ -1,19 +1,55 @@
-import { Component } from '@angular/core';
-import {Device} from '../device';
+import { Component, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { Device } from '../device';
+import { DeviceService } from '../device.service';
 
 @Component({
-  imports: [],
   selector: 'app-device-list',
-  styleUrl: './device-list.css',
+  imports: [RouterLink],
   templateUrl: './device-list.html',
+  styleUrl: './device-list.css'
 })
 export class DeviceList {
 
-  devices: Device[] = [
-    {id: 1, name: 'Device A', status: 'Running'},
-    {id: 2, name: 'Device B', status: 'Idle'},
-    {id: 3, name: 'Device C', status: 'Error'},
-    {id: 4, name: 'Device D', status: 'Running'}
-  ];
+  private deviceService = inject(DeviceService);
 
+  devices = signal<Device[]>([]);
+
+  loading = signal(true);
+
+  error = signal('');
+
+  constructor() {
+    console.log('DeviceList created');
+
+    this.loadDevices();
+  }
+
+  loadDevices() {
+
+    this.loading.set(true);
+    this.error.set('');
+
+    this.deviceService.getDevices().subscribe({
+
+      next: (data) => {
+
+        console.log('DEVICES RECEIVED:', data);
+
+        this.devices.set(data);
+        this.loading.set(false);
+
+      },
+
+      error: (error) => {
+
+        console.log('API ERROR:', error);
+
+        this.error.set('Failed to load devices.');
+        this.loading.set(false);
+
+      }
+
+    });
+  }
 }

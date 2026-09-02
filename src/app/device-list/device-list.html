@@ -1,8 +1,103 @@
-<p>device-list works!</p>
+<!-- <h2>Devices</h2>
 
-@for (device of devices; track device.id){
-    <div>
-        <h2>{{device.name}}</h2>
-        <p>{{device.status}}</p>
-    </div>
+@if (loading()) {
+  <p>Loading devices...</p>
 }
+
+@if (error()) {
+  <p>{{ error() }}</p>
+}
+
+@if (!loading() && !error()) {
+
+  @for (device of devices(); track device.id) {
+
+    <div>
+
+      <h3>
+        <a [routerLink]="['/devices', device.id]">
+          {{ device.name }}
+        </a>
+      </h3>
+
+      <p>Status: {{ device.status }}</p>
+
+      <a [routerLink]="['/edit', device.id]">
+        Edit
+      </a>
+
+    </div>
+
+  }
+
+  <br>
+
+  <a routerLink="/add">
+    Add Device
+  </a>
+} -->
+
+<div class="page">
+
+  <div class="header">
+    <div>
+      <h2>Devices</h2>
+      <p>Monitor the status of connected devices.</p>
+    </div>
+
+    <a routerLink="/add" class="add-button">
+      + Add Device
+    </a>
+  </div>
+
+  @if (loading()) {
+    <p class="message">Loading devices...</p>
+  }
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  @if (!loading() && !error()) {
+
+    <div class="device-grid">
+
+      @for (device of devices(); track device.id) {
+
+        <div class="device-card">
+
+          <div class="device-info">
+            <h3>
+              <a [routerLink]="['/devices', device.id]">
+                {{ device.name }}
+              </a>
+            </h3>
+
+            <p>Device ID: {{ device.id }}</p>
+          </div>
+
+          <span
+  class="status"
+  [class.running]="device.status === 'Running'"
+  [class.idle]="device.status === 'Idle'"
+  [class.error-status]="device.status === 'Error'"
+>
+  {{ device.status }}
+</span>
+
+          <a
+            [routerLink]="['/edit', device.id]"
+            class="edit-button"
+          >
+            Edit
+          </a>
+
+        </div>
+
+      }
+
+    </div>
+
+  }
+
+</div>

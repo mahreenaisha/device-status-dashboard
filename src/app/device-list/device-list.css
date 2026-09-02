@@ -1,0 +1,106 @@
+.page {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px;
+  font-family: Arial, sans-serif;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.header h2 {
+  margin: 0;
+  font-size: 32px;
+}
+
+.header p {
+  color: #666;
+  margin-top: 6px;
+}
+
+.add-button {
+  background: #2563eb;
+  color: white;
+  text-decoration: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.device-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.device-card {
+  display: grid;
+  grid-template-columns: 1fr 120px 50px;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.device-info {
+  min-width: 0;
+}
+
+.device-info h3 {
+  margin: 0 0 6px;
+}
+
+.device-info h3 a {
+  color: #111827;
+  text-decoration: none;
+}
+
+.device-info p {
+  margin: 0;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.status {
+  justify-self: center;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.running {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.idle {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.error-status {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.edit-button {
+  justify-self: end;
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.message {
+  color: #666;
+}
+
+.error {
+  color: #dc2626;
+}
